@@ -1,5 +1,12 @@
 "use client";
-// Register: name, email, password, sign in, then redirect to /profile/setup
+/**
+ * Register page.
+ *
+ * - Collects name, email, and password from a new student
+ * - Calls /api/auth/register to create the user and profile
+ * - Signs the user in via NextAuth credentials
+ * - Redirects to /profile/setup to complete the profile wizard
+ */
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

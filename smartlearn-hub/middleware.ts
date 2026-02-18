@@ -1,5 +1,12 @@
-// Protects dashboard/profile (any authenticated user) and admin (ADMIN only).
-// Support lecturers/register requires auth (covered by /support/*).
+/**
+ * Global middleware for protected routes.
+ *
+ * - Requires any authenticated user (any role) for:
+ *   /dashboard/*, /profile/*, /materials/*, /clubs/*, /support/*
+ * - Requires ADMIN role for:
+ *   /admin/*
+ * - Public routes (e.g. landing, auth pages) are allowed through unchanged.
+ */
 
 import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
